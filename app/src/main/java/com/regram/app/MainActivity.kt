@@ -182,7 +182,10 @@ private class ReGramView : View {
             val cx = dpW * (i + .5f) / 5f
             tabRects.add(RectF(cx - dpW / 10f, h - 58f, cx + dpW / 10f, h))
             text(c, icons[i], cx - 10f, h - 27f, 24f, if (i == selectedTab) purple else ink, true)
-            if (i == selectedTab) p.drawRoundRect(cx - 14f, h - 4f, cx + 14f, h - 2f, 2f, 2f, p.apply { color = purple })
+            if (i == selectedTab) {
+                p.color = purple
+                c.drawRoundRect(cx - 14f, h - 4f, cx + 14f, h - 2f, 2f, 2f, p)
+            }
         }
         c.restore()
     }
