@@ -15,11 +15,11 @@ class MainActivity : Activity() {
         window.statusBarColor = 0xFFFFFFFF.toInt()
         window.navigationBarColor = 0xFFFFFFFF.toInt()
         window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-        setContentView(ReGramView())
+        setContentView(ReGramView(this))
     }
 }
 
-private class ReGramView : View {
+private class ReGramView(activity: Activity) : View(activity) {
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val ink = 0xFF17171B.toInt()
     private val muted = 0xFF85858E.toInt()
@@ -42,9 +42,6 @@ private class ReGramView : View {
     private var postRects = mutableListOf<RectF>()
     private var likeRects = mutableListOf<RectF>()
     private var tabRects = mutableListOf<RectF>()
-
-    constructor(activity: Activity) : super(activity)
-    constructor() : super(null)
 
     private fun text(c: Canvas, value: String, x: Float, baseline: Float, size: Float, color: Int, bold: Boolean = false) {
         p.color = color
